@@ -9,6 +9,8 @@ The harness knows about gates, evidence and approval. It does not know what a br
 | `session` | tests | `{ "steps": [{ "name": "", "ok": true, "detail": "" }] }` |
 | `shots` | screenshots | `{ "shots": [{ "screen": "play", "size": "phone", "file": "path.png", "findings": [{ "rule": "", "detail": "" }] }] }` |
 | `release` | release | `{ "problems": [] }` |
+| `publish` | none: `npm run ship` runs it after a person says yes | nothing |
+| `live` | none: `npm run live` | `{ "url": "", "problems": [] }` |
 
 A step's `run` is one command, or a list of commands to run in order.
 

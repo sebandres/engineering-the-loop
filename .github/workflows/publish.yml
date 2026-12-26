@@ -1,0 +1,37 @@
+name: Publish the test page
+
+# Only ever started by a person: with `npm run ship`, or with the button on the Actions page.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    # The original repo is an example and publishes nothing. Forks do. If you copied the repo in some other
+    # way, set the repository variable PUBLISH to yes.
+    if: github.event.repository.fork || vars.PUBLISH == 'yes'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

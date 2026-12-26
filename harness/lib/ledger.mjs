@@ -2,7 +2,7 @@
 // stay the same; change one and the gate is open again. Any agent, or person, can carry on from here.
 import { existsSync, readFileSync } from 'node:fs';
 import { gates, printGate, runGate } from './gates.mjs';
-import { config, filesUnder, hashFile, readJson, writeJson, writeText } from './project.mjs';
+import { config, filesUnder, hashFile, readJson, sourceVersion, writeJson, writeText } from './project.mjs';
 
 const LEDGER = 'harness/state/ledger.json';
 const PROGRESS = 'PROGRESS.md';
@@ -38,10 +38,41 @@ export function gateState(name) {
 
 export const nextGate = () => Object.keys(gates).find((name) => gateState(name).state !== 'passed');
 
-export function runAndRecord(name) {
-  const result = runGate(name);
-  const { ok, checks } = result;
+// Trying the same gate again and again is a way of failing that costs a lot and looks like work.
+export function attemptsAt(name) {
+  const attempts = ledger().attempts?.[name] ?? [];
+  return { attempts, spent: attempts.length >= (config.budget?.attemptsPerGate ?? Infinity) };
+}
+
+export function grantAttempts(name) {
   const data = ledger();
+  data.attempts[name] = [];
+  writeJson(LEDGER, data);
+}
+
+export function handover(name) {
+  const { attempts } = attemptsAt(name);
+  return [
+    `STUCK AT THE ${name.toUpperCase()} GATE after ${attempts.length} attempts`,
+    ...attempts.flatMap(({ on, problems }, i) => ['', `Attempt ${i + 1}, ${on}`, ...problems.map((problem) => `- ${problem}`)]),
+    '',
+    'For whoever ran this: add what you tried each time and what you would need to go on. Then stop.',
+    'For the owner: `npm run unstick` allows more attempts. First ask what the harness failed to show or say.',
+  ].join('\n');
+}
+
+export function runAndRecord(name) {
+  if (attemptsAt(name).spent) {
+    const text = handover(name);
+    writeText('evidence/stuck.txt', `${text}\n`);
+    console.log(`\n${text}\n\nSaved in evidence/stuck.txt`);
+    return { name, ok: false, checks: gateState(name).entry?.checks ?? {}, problems: ['The budget for this gate is spent'] };
+  }
+  const result = runGate(name);
+  const { ok, checks, problems } = result;
+  const data = ledger();
+  const tried = [...(data.attempts?.[name] ?? []), { on: new Date().toISOString().slice(0, 16).replace('T', ' '), problems: problems.slice(0, 5) }];
+  data.attempts = { ...data.attempts, [name]: ok ? [] : tried };
   data.gates[name] = { ok, on: new Date().toISOString().slice(0, 10), checks, files: filesFor(name) };
   writeJson(LEDGER, data);
   writeProgress();
@@ -51,7 +82,14 @@ export function runAndRecord(name) {
 
 // What is known about the work right now, leaving out anything that has gone stale.
 export function currentChecks() {
-  return Object.assign({}, ...Object.keys(gates).map((name) => gateState(name).entry?.checks));
+  const { live } = ledger();
+  const publish = live?.version === sourceVersion() ? { publish: live.check } : {};
+  return Object.assign(publish, ...Object.keys(gates).map((name) => gateState(name).entry?.checks));
+}
+
+export function recordLive(check) {
+  writeJson(LEDGER, { ...ledger(), live: { version: sourceVersion(), check } });
+  writeProgress();
 }
 
 // The harness keeps the list of gates in PROGRESS.md. The rest of that file is written by whoever does the work.
@@ -61,7 +99,7 @@ export function writeProgress() {
     const { state, entry } = gateState(name);
     return `- [${state === 'passed' ? 'x' : ' '}] ${TITLES[name](entry?.checks)}`;
   });
-  lines.push('- [ ] Published to the test page');
+  lines.push(`- [${currentChecks().publish?.status === 'PASS' ? 'x' : ' '}] Published to the test page`);
   const text = readFileSync(PROGRESS, 'utf8');
   writeText(PROGRESS, text.replace(/(<!-- gates -->\n)[\s\S]*?(<!-- end -->)/, `$1${lines.join('\n')}\n$2`));
 }

@@ -15,6 +15,10 @@ export const writeJson = (path, data) => writeText(path, `${JSON.stringify(data,
 export const config = readJson('harness.config.json');
 export const stack = readJson(config.stack);
 
+// Names the exact state of the thing being built, so that a published copy can be recognised.
+export const sourceVersion = () =>
+  createHash('sha256').update(filesUnder(config.source).map((path) => path + hashFile(path)).join()).digest('hex').slice(0, 12);
+
 // Every file under a path, in a fixed order. A path that is a file gives itself.
 export function filesUnder(path) {
   if (!existsSync(path)) return [];

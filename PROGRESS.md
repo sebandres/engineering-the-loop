@@ -6,7 +6,7 @@
 - [x] Design approved by the owner
 - [x] Core mechanic playable, 42 tests passing
 - [x] All screens built, screenshots clean at phone and tablet
-- [ ] Release build
+- [x] Release build
 - [ ] Published to the test page
 <!-- end -->
 
@@ -22,5 +22,5 @@
 
 ## Next
 
-- Run `npm run resume`. It carries on with the release build.
+- Every gate has passed. The owner decides whether to publish, with `npm run ship`.
 - Publishing needs the owner, and a GitHub sign-in that belongs to them. Do not look for one.

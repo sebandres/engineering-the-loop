@@ -5,6 +5,8 @@
     "test": { "run": "node harness/stacks/browser/test.mjs", "writes": "evidence/tests.json" },
     "session": { "run": "node harness/stacks/browser/session.mjs", "writes": "evidence/session.json" },
     "shots": { "run": "node harness/stacks/browser/shots.mjs", "writes": "evidence/shots.json" },
-    "release": { "run": "node harness/stacks/browser/release.mjs", "writes": "evidence/release.json" }
+    "release": { "run": "node harness/stacks/browser/release.mjs", "writes": "evidence/release.json" },
+    "publish": { "run": "node harness/stacks/browser/publish.mjs" },
+    "live": { "run": "node harness/stacks/browser/live.mjs", "writes": "evidence/live.json" }
   }
 }

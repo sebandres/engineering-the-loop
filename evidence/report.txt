@@ -8,7 +8,7 @@ DONE CRITERIA
 4. Screenshots of every screen at phone and tablet sizes show no overlapping or clipped UI: PASS
    evidence/shots.txt (10 screens, faults: 0)
 5. The build is published to the test page: NOT DONE
-   the gates before it come first
+   waiting for a person
 
 CHANGED OUTSIDE THE BRIEF, SINCE THE LAST COMMIT
 - None

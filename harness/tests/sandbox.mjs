@@ -34,10 +34,11 @@ export function sandbox(t) {
   `);
   write('pretend.json', {
     name: 'pretend',
-    steps: Object.fromEntries(Object.keys(GOOD).map((name) => [name, { run: `node step.mjs ${name}`, writes: `evidence/${name}.json` }])),
+    steps: Object.fromEntries([...Object.keys(GOOD), 'publish', 'live'].map((name) => [name, { run: `node step.mjs ${name}`, writes: `evidence/${name}.json` }])),
   });
   write('harness.config.json', {
     game: 'Pretend', stack: 'pretend.json', source: 'game', workArea: [''], sizes: { phone: {} }, screens: ['play'], notVerified: [],
+    budget: { attemptsPerGate: 3 },
   });
   write('GOAL.md', '# Goal\n\n## Done when\n\n1. It builds.\n2. Tests pass.\n3. A session works.\n4. It looks right.\n5. It is published.\n');
   write('DESIGN.md', '# Pretend\n\n## Core mechanic\n\n## Session loop\n\n## Screens\n\n## Out of scope\n');

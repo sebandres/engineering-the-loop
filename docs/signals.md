@@ -8,7 +8,7 @@ For each line of "Done when" in [GOAL.md](../GOAL.md): what can the agent use to
 | All tests pass | `npm test` | yes | yes | partly |
 | A full session works end to end | `npm run gate tests` | yes | yes | partly |
 | No overlapping or clipped UI | `npm run shots` | yes | yes | yes |
-| Published to the test page | None yet | - | - | - |
+| Published to the test page | `npm run live` | yes | yes | yes |
 | *It is fun* (not a criterion) | None the agent can get | - | - | - |
 
 The session is "partly" truthful because it uses a shortcut to lose. Keep an eye on that one.

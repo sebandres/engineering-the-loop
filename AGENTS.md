@@ -17,6 +17,12 @@
 - `docs/playbooks/add-a-screen.md`
 - `docs/playbooks/add-a-sound.md`
 
+## Limits
+
+- `POLICY.md` says what you may do alone, what to ask about, and what never to do. It is short. Read it.
+- You have three failed attempts at each gate. Then the harness stops you and writes `evidence/stuck.txt`. Add what you tried and what you would need, and hand it over.
+- `approve`, `protect`, `unstick` and `ship` are for a person. Do not run them, and do not look for a way round them.
+
 ## Finishing
 
 - There are four gates, in order: design, tests, screenshots, release. Each is explained in `harness/gates/`. `npm run check` runs all of them from the start.

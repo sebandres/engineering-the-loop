@@ -7,6 +7,7 @@
     "phone": { "width": 390, "height": 844 },
     "tablet": { "width": 820, "height": 1180 }
   },
+  "budget": { "attemptsPerGate": 3 },
   "screens": ["title", "play", "pause", "settings", "gameover"],
   "notVerified": [
     "Real phones. The screenshots come from a desktop browser at phone and tablet sizes.",

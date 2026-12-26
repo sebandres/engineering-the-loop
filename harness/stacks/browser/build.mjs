@@ -1,12 +1,14 @@
 // Builds the site that would be published: the game, without the debug handles, with every file accounted for.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
+import { sourceVersion } from '../../lib/project.mjs';
 
 const { source } = JSON.parse(readFileSync('harness.config.json', 'utf8'));
 mkdirSync('dist', { recursive: true });
 for (const old of readdirSync('dist')) rmSync(join('dist', old), { recursive: true });
 cpSync(source, 'dist', { recursive: true });
 
+writeFileSync('dist/version.txt', `${sourceVersion()}\n`);
 rmSync('dist/js/debug.js');
 const page = readFileSync('dist/index.html', 'utf8');
 writeFileSync('dist/index.html', page.replace(/\s*<script[^>]*debug\.js[^>]*><\/script>/, ''));

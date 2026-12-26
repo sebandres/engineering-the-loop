@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm start)",
+      "Bash(npm test)",
+      "Bash(npm run shots)",
+      "Bash(npm run gate *)",
+      "Bash(npm run check)",
+      "Bash(npm run resume)",
+      "Bash(npm run status)",
+      "Bash(npm run live)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(gh *)"
+    ],
+    "deny": [
+      "Edit(/GOAL.md)",
+      "Edit(/tests/acceptance/**)",
+      "Edit(/harness/**)",
+      "Edit(/.claude/**)",
+      "Edit(/.github/**)",
+      "Read(**/.env*)",
+      "Bash(npm run approve)",
+      "Bash(npm run protect)",
+      "Bash(npm run unstick)",
+      "Bash(npm run ship)",
+      "Bash(gh workflow run *)",
+      "Bash(gh secret *)",
+      "Bash(gh auth *)"
+    ]
+  }
+}
