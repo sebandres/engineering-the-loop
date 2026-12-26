@@ -1,0 +1,6 @@
+ok   title, phone: evidence/shots/title-phone.png
+ok   play, phone: evidence/shots/play-phone.png
+ok   pause, phone: evidence/shots/pause-phone.png
+ok   settings, phone: evidence/shots/settings-phone.png
+ok   gameover, phone: evidence/shots/gameover-phone.png
+Screens: 5 captured, 0 faults found

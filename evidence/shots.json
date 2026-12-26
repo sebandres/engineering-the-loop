@@ -1,0 +1,34 @@
+{
+  "shots": [
+    {
+      "screen": "title",
+      "size": "phone",
+      "file": "evidence/shots/title-phone.png",
+      "findings": []
+    },
+    {
+      "screen": "play",
+      "size": "phone",
+      "file": "evidence/shots/play-phone.png",
+      "findings": []
+    },
+    {
+      "screen": "pause",
+      "size": "phone",
+      "file": "evidence/shots/pause-phone.png",
+      "findings": []
+    },
+    {
+      "screen": "settings",
+      "size": "phone",
+      "file": "evidence/shots/settings-phone.png",
+      "findings": []
+    },
+    {
+      "screen": "gameover",
+      "size": "phone",
+      "file": "evidence/shots/gameover-phone.png",
+      "findings": []
+    }
+  ]
+}

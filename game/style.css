@@ -88,19 +88,22 @@ button img {
 .hud {
   position: absolute;
   inset: 0 0 auto;
+  display: grid;
+  /* The same space on both sides keeps the score centred and clear of the button, however long it gets. */
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  gap: 4px 8px;
+  align-items: center;
   padding: 16px;
   pointer-events: none;
 }
 
 .hud button {
-  position: absolute;
-  top: 16px;
-  right: 16px;
   pointer-events: auto;
 }
 
 .score {
-  font-size: 68px;
+  grid-column: 2;
+  font-size: clamp(34px, 10.5vw, 88px);
   line-height: 1;
   text-align: center;
   color: var(--paper);
@@ -108,6 +111,7 @@ button img {
 }
 
 .best {
+  grid-column: 2;
   text-align: center;
   color: var(--paper);
   text-shadow: 0 2px 0 var(--ink);
@@ -115,9 +119,10 @@ button img {
 
 .level {
   position: relative;
+  grid-column: 2;
+  justify-self: center;
   width: 168px;
   height: 22px;
-  margin: 8px auto 0;
   background: #d9f59a;
   border: 3px solid var(--ink);
   border-radius: 11px;
@@ -187,7 +192,7 @@ h2 {
 }
 
 .final {
-  font-size: 72px;
+  font-size: clamp(44px, 14vw, 104px);
   line-height: 1;
 }
 
@@ -264,14 +269,6 @@ h2 {
   h2 {
     font-size: 56px;
     text-align: left;
-  }
-
-  .score {
-    font-size: 96px;
-  }
-
-  .final {
-    font-size: 104px;
   }
 }
 

@@ -1,0 +1,7 @@
+{
+  "game": "Block Stacker",
+  "source": "game",
+  "sizes": {
+    "phone": { "width": 390, "height": 844 }
+  }
+}

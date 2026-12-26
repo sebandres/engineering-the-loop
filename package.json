@@ -9,6 +9,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node tools/serve.mjs"
+    "start": "node tools/serve.mjs",
+    "test": "node harness/stacks/browser/test.mjs",
+    "shots": "node harness/stacks/browser/shots.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }
