@@ -1,1 +1,1 @@
-Tests: 42 run, 42 passed, 0 failed, 0 skipped
+Tests: 46 run, 46 passed, 0 failed, 0 skipped

@@ -2,8 +2,8 @@ DONE CRITERIA
 1. The game builds with zero errors: PASS
    evidence/build.txt
 2. All tests pass: PASS
-   evidence/tests.txt (42 run, 42 passed, 0 skipped)
-3. A full session works end to end: start, play, fail, see score, restart: PASS
+   evidence/tests.txt (46 run, 46 passed, 0 skipped)
+3. A full session works end to end, three rounds in a row: start, play, fail, see score, restart: PASS
    evidence/session.txt
 4. Screenshots of every screen at phone and tablet sizes show no overlapping or clipped UI: PASS
    evidence/shots.txt (10 screens, faults: 0)

@@ -5,19 +5,51 @@
       "ok": true
     },
     {
-      "name": "Play: a dropped block lands on the tower",
+      "name": "Round 1, play: a dropped block lands on the tower",
       "ok": true
     },
     {
-      "name": "Fail: the round ends",
+      "name": "Round 1, fail: a bad drop ends it, and there is a way forward",
       "ok": true
     },
     {
-      "name": "See score: the result shows the points",
+      "name": "Round 1, see score: the result shows the points",
       "ok": true
     },
     {
-      "name": "Restart: Try again begins a new round",
+      "name": "Round 1, restart: Try again begins a new round",
+      "ok": true
+    },
+    {
+      "name": "Round 2, play: a dropped block lands on the tower",
+      "ok": true
+    },
+    {
+      "name": "Round 2, fail: a bad drop ends it, and there is a way forward",
+      "ok": true
+    },
+    {
+      "name": "Round 2, see score: the result shows the points",
+      "ok": true
+    },
+    {
+      "name": "Round 2, restart: Try again begins a new round",
+      "ok": true
+    },
+    {
+      "name": "Round 3, play: a dropped block lands on the tower",
+      "ok": true
+    },
+    {
+      "name": "Round 3, fail: a bad drop ends it, and there is a way forward",
+      "ok": true
+    },
+    {
+      "name": "Round 3, see score: the result shows the points",
+      "ok": true
+    },
+    {
+      "name": "Round 3, restart: Try again begins a new round",
       "ok": true
     },
     {

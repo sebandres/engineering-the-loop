@@ -5,7 +5,7 @@
 import { config, filesUnder, hashFile, readJson, writeJson } from './project.mjs';
 
 const RECORD = 'harness/state/protected.json';
-const PROTECTED = ['GOAL.md', 'tests/acceptance', 'harness/lib', 'harness/commands', 'harness/stacks'];
+const PROTECTED = ['GOAL.md', 'tests/acceptance', 'harness/lib', 'harness/commands', 'harness/stacks', 'harness/regressions.mjs'];
 
 export function protect(tests, by) {
   const files = Object.fromEntries(PROTECTED.flatMap(filesUnder).map((path) => [path, hashFile(path)]));

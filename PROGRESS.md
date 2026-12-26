@@ -4,7 +4,7 @@
 
 <!-- gates -->
 - [x] Design approved by the owner
-- [x] Core mechanic playable, 42 tests passing
+- [x] Core mechanic playable, 46 tests passing
 - [x] All screens built, screenshots clean at phone and tablet
 - [x] Release build
 - [ ] Published to the test page
@@ -19,6 +19,7 @@
 ## Known issues
 
 - Tablet settings screen: the title sat under the back button. Fixed and photographed again.
+- The second round never ended, with every gate green. Fixed; how it got through is in `docs/diagnosis.md`.
 
 ## Next
 

@@ -8,7 +8,7 @@ A playable block-stacking game that our five testers can open on their phones th
 
 1. The game builds with zero errors.
 2. All tests pass.
-3. A full session works end to end: start, play, fail, see score, restart.
+3. A full session works end to end, three rounds in a row: start, play, fail, see score, restart.
 4. Screenshots of every screen at phone and tablet sizes show no overlapping or clipped UI.
 5. The build is published to the test page.
 

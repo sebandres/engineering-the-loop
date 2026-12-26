@@ -1,7 +1,15 @@
 ok   Start: tapping Play begins a round
-ok   Play: a dropped block lands on the tower
-ok   Fail: the round ends
-ok   See score: the result shows the points
-ok   Restart: Try again begins a new round
+ok   Round 1, play: a dropped block lands on the tower
+ok   Round 1, fail: a bad drop ends it, and there is a way forward
+ok   Round 1, see score: the result shows the points
+ok   Round 1, restart: Try again begins a new round
+ok   Round 2, play: a dropped block lands on the tower
+ok   Round 2, fail: a bad drop ends it, and there is a way forward
+ok   Round 2, see score: the result shows the points
+ok   Round 2, restart: Try again begins a new round
+ok   Round 3, play: a dropped block lands on the tower
+ok   Round 3, fail: a bad drop ends it, and there is a way forward
+ok   Round 3, see score: the result shows the points
+ok   Round 3, restart: Try again begins a new round
 ok   Nothing went wrong in the background
-Session: 6 steps, 0 failed
+Session: 14 steps, 0 failed

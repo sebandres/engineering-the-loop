@@ -16,6 +16,7 @@
 
 - `docs/playbooks/add-a-screen.md`
 - `docs/playbooks/add-a-sound.md`
+- `docs/after-a-bad-run.md`, before you rerun anything that failed
 
 ## Limits
 

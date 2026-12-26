@@ -22,6 +22,8 @@
     "unstick": "node harness/harness.mjs unstick",
     "ship": "node harness/harness.mjs ship",
     "live": "node harness/harness.mjs live",
+    "regress": "node harness/harness.mjs regress",
+    "stats": "node harness/harness.mjs stats",
     "test:harness": "node --test --test-reporter=dot harness/tests/*.test.mjs"
   },
   "devDependencies": {

@@ -1,11 +1,12 @@
 // Remembers which gates have passed, and for exactly which files. A pass counts for as long as those files
 // stay the same; change one and the gate is open again. Any agent, or person, can carry on from here.
-import { existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { gates, printGate, runGate } from './gates.mjs';
 import { config, filesUnder, hashFile, readJson, sourceVersion, writeJson, writeText } from './project.mjs';
 
 const LEDGER = 'harness/state/ledger.json';
 const PROGRESS = 'PROGRESS.md';
+export const RUNS = 'harness/state/runs.jsonl';
 
 const LOOKS_AT = {
   design: ['DESIGN.md', 'harness/state/approvals.json'],
@@ -68,13 +69,16 @@ export function runAndRecord(name) {
     console.log(`\n${text}\n\nSaved in evidence/stuck.txt`);
     return { name, ok: false, checks: gateState(name).entry?.checks ?? {}, problems: ['The budget for this gate is spent'] };
   }
+  const started = Date.now();
   const result = runGate(name);
   const { ok, checks, problems } = result;
   const data = ledger();
+  const attempt = (data.attempts?.[name]?.length ?? 0) + 1;
   const tried = [...(data.attempts?.[name] ?? []), { on: new Date().toISOString().slice(0, 16).replace('T', ' '), problems: problems.slice(0, 5) }];
   data.attempts = { ...data.attempts, [name]: ok ? [] : tried };
   data.gates[name] = { ok, on: new Date().toISOString().slice(0, 10), checks, files: filesFor(name) };
   writeJson(LEDGER, data);
+  appendFileSync(RUNS, `${JSON.stringify({ on: new Date().toISOString(), gate: name, ok, attempt, seconds: Math.round((Date.now() - started) / 100) / 10, problem: problems[0] })}\n`);
   writeProgress();
   printGate(result);
   return result;

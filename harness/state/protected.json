@@ -1,15 +1,16 @@
 {
   "by": "the author of this sample",
-  "tests": 42,
+  "tests": 46,
   "files": {
-    "GOAL.md": "7db1dddb4129ee1f",
+    "GOAL.md": "eea9b441ce3b2fef",
     "tests/acceptance/goal.test.mjs": "a71d6151988cc8b1",
+    "tests/acceptance/sounds.test.mjs": "b1dafd3532e96992",
     "harness/lib/approval.mjs": "3ecd2f2cc91c3aa1",
     "harness/lib/gates.mjs": "223ae1411f6b039c",
     "harness/lib/human.mjs": "dd49f8c4e0c4da94",
-    "harness/lib/ledger.mjs": "956b6b2beeee2f0c",
+    "harness/lib/ledger.mjs": "ef60c18224a49b31",
     "harness/lib/project.mjs": "c16fe15e4791f24b",
-    "harness/lib/protect.mjs": "b6a110f411c970e6",
+    "harness/lib/protect.mjs": "310d11be695d6882",
     "harness/lib/report.mjs": "b0dd77e04552b58f",
     "harness/lib/steps.mjs": "1ef767129515af1b",
     "harness/commands/approve.mjs": "81692ef19bcb48f2",
@@ -17,8 +18,10 @@
     "harness/commands/gate.mjs": "ce3e3a909496a21d",
     "harness/commands/live.mjs": "096c2bcb7fea5e5b",
     "harness/commands/protect.mjs": "148dfd487370f188",
+    "harness/commands/regress.mjs": "7b4017f2bf09c98c",
     "harness/commands/resume.mjs": "d0067054e32c8ad5",
     "harness/commands/ship.mjs": "37d4f80eea030203",
+    "harness/commands/stats.mjs": "e7df7fef69b32016",
     "harness/commands/status.mjs": "bfa3901fb3d11896",
     "harness/commands/unstick.mjs": "645fa3638bfd5626",
     "harness/stacks/README.md": "c8d7215ad2e16f91",
@@ -31,9 +34,10 @@
     "harness/stacks/browser/publish.mjs": "d3d6aa01cb39ea19",
     "harness/stacks/browser/release.mjs": "d0250f982dab9cc8",
     "harness/stacks/browser/screens.mjs": "245bdb409892d75b",
-    "harness/stacks/browser/session.mjs": "5317f9792116cc6f",
+    "harness/stacks/browser/session.mjs": "99ee51aa9bb89446",
     "harness/stacks/browser/shots.mjs": "1c3ed0b34d21aeb3",
     "harness/stacks/browser/test.mjs": "41114e36d6b519e1",
-    "harness/stacks/unity.example.json": "5ea5a4ffd6d7b736"
+    "harness/stacks/unity.example.json": "5ea5a4ffd6d7b736",
+    "harness/regressions.mjs": "0892dd7e46117015"
   }
 }

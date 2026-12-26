@@ -28,7 +28,7 @@
           "status": "PASS",
           "problems": [],
           "proof": "evidence/tests.txt",
-          "note": "42 run, 42 passed, 0 skipped"
+          "note": "46 run, 46 passed, 0 skipped"
         },
         "session": {
           "status": "PASS",
@@ -74,14 +74,15 @@
         "game/js/audio.js": "b28365eede388d49",
         "game/js/core.js": "1dd19dcfc87b3fae",
         "game/js/debug.js": "dc0d340d6c5f703f",
-        "game/js/main.js": "e09546b5ad8a6220",
+        "game/js/main.js": "396a935921856bad",
         "game/js/storage.js": "80d10e2424741a9d",
         "game/js/view.js": "f95f2645d38938e5",
         "game/style.css": "df8b767f340b610d",
         "tests/acceptance/goal.test.mjs": "a71d6151988cc8b1",
+        "tests/acceptance/sounds.test.mjs": "b1dafd3532e96992",
         "tests/unit/core.test.mjs": "332fd4888342b05c",
         "tests/unit/storage.test.mjs": "3797a833249319b1",
-        "GOAL.md": "7db1dddb4129ee1f",
+        "GOAL.md": "eea9b441ce3b2fef",
         "harness.config.json": "b9aaacee7b909579",
         "harness/stacks/README.md": "c8d7215ad2e16f91",
         "harness/stacks/browser.json": "b3eaaf3c9e0c20f3",
@@ -93,11 +94,11 @@
         "harness/stacks/browser/publish.mjs": "d3d6aa01cb39ea19",
         "harness/stacks/browser/release.mjs": "d0250f982dab9cc8",
         "harness/stacks/browser/screens.mjs": "245bdb409892d75b",
-        "harness/stacks/browser/session.mjs": "5317f9792116cc6f",
+        "harness/stacks/browser/session.mjs": "99ee51aa9bb89446",
         "harness/stacks/browser/shots.mjs": "1c3ed0b34d21aeb3",
         "harness/stacks/browser/test.mjs": "41114e36d6b519e1",
         "harness/stacks/unity.example.json": "5ea5a4ffd6d7b736",
-        "harness/state/protected.json": "e747bef2bd9a6451"
+        "harness/state/protected.json": "c796ab14102ffc84"
       }
     },
     "screenshots": {
@@ -149,7 +150,7 @@
         "game/js/audio.js": "b28365eede388d49",
         "game/js/core.js": "1dd19dcfc87b3fae",
         "game/js/debug.js": "dc0d340d6c5f703f",
-        "game/js/main.js": "e09546b5ad8a6220",
+        "game/js/main.js": "396a935921856bad",
         "game/js/storage.js": "80d10e2424741a9d",
         "game/js/view.js": "f95f2645d38938e5",
         "game/style.css": "df8b767f340b610d",
@@ -164,7 +165,7 @@
         "harness/stacks/browser/publish.mjs": "d3d6aa01cb39ea19",
         "harness/stacks/browser/release.mjs": "d0250f982dab9cc8",
         "harness/stacks/browser/screens.mjs": "245bdb409892d75b",
-        "harness/stacks/browser/session.mjs": "5317f9792116cc6f",
+        "harness/stacks/browser/session.mjs": "99ee51aa9bb89446",
         "harness/stacks/browser/shots.mjs": "1c3ed0b34d21aeb3",
         "harness/stacks/browser/test.mjs": "41114e36d6b519e1",
         "harness/stacks/unity.example.json": "5ea5a4ffd6d7b736"
@@ -218,7 +219,7 @@
         "game/js/audio.js": "b28365eede388d49",
         "game/js/core.js": "1dd19dcfc87b3fae",
         "game/js/debug.js": "dc0d340d6c5f703f",
-        "game/js/main.js": "e09546b5ad8a6220",
+        "game/js/main.js": "396a935921856bad",
         "game/js/storage.js": "80d10e2424741a9d",
         "game/js/view.js": "f95f2645d38938e5",
         "game/style.css": "df8b767f340b610d",
@@ -233,7 +234,7 @@
         "harness/stacks/browser/publish.mjs": "d3d6aa01cb39ea19",
         "harness/stacks/browser/release.mjs": "d0250f982dab9cc8",
         "harness/stacks/browser/screens.mjs": "245bdb409892d75b",
-        "harness/stacks/browser/session.mjs": "5317f9792116cc6f",
+        "harness/stacks/browser/session.mjs": "99ee51aa9bb89446",
         "harness/stacks/browser/shots.mjs": "1c3ed0b34d21aeb3",
         "harness/stacks/browser/test.mjs": "41114e36d6b519e1",
         "harness/stacks/unity.example.json": "5ea5a4ffd6d7b736"
@@ -243,6 +244,7 @@
   "attempts": {
     "tests": [],
     "screenshots": [],
-    "release": []
+    "release": [],
+    "design": []
   }
 }

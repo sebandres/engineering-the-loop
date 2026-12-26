@@ -45,14 +45,9 @@ function refresh() {
   $('level').dataset.danger = Math.abs(lean) > 0.7;
 }
 
-function start() {
+// Every round starts here, whichever button began it. Nothing may carry over from the one before.
+function beginRound() {
   ended = false;
-  round = createRound(Date.now());
-  motion = { falling: null, collapse: null };
-  show('play');
-}
-
-function retry() {
   round = createRound(Date.now());
   motion = { falling: null, collapse: null };
   show('play');
@@ -104,8 +99,8 @@ function advance(seconds) {
 }
 
 const buttons = {
-  play: start,
-  retry,
+  play: beginRound,
+  retry: beginRound,
   pause: () => show('pause'),
   resume: () => show('play'),
   home: () => show('title'),
@@ -163,11 +158,6 @@ document.body.dataset.ready = 'true';
 // For debug.js, which the release build leaves out.
 export const game = {
   state: () => ({ screen, round, falling: Boolean(motion.falling), collapsing: motion.collapse !== null }),
-  loseNow() {
-    ended = false;
-    round.cause = 'topple';
-    endRound();
-  },
   // Holds one screen still, in a chosen state, so that it can be photographed.
   stage({ on, blocks = [], score = 0, best = 0, verdict }) {
     frozen = true;
