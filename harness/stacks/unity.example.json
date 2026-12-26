@@ -1,0 +1,29 @@
+{
+  "name": "unity",
+  "steps": {
+    "build": {
+      "run": "Unity -batchmode -quit -projectPath . -executeMethod Harness.CheckBuild -logFile evidence/build.txt",
+      "writes": "evidence/build.json"
+    },
+    "test": {
+      "run": [
+        "Unity -batchmode -projectPath . -runTests -testPlatform EditMode -testResults evidence/editmode.xml -logFile evidence/editmode.log",
+        "Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults evidence/playmode.xml -logFile evidence/playmode.log",
+        "node harness/adapters/nunit.mjs evidence/editmode.xml evidence/playmode.xml"
+      ],
+      "writes": "evidence/tests.json"
+    },
+    "session": {
+      "run": "Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -testCategory Session -testResults evidence/session.xml -logFile evidence/session.txt",
+      "writes": "evidence/session.json"
+    },
+    "shots": {
+      "run": "Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -testCategory Screenshots -testResults evidence/shots.xml -logFile evidence/shots.txt",
+      "writes": "evidence/shots.json"
+    },
+    "release": {
+      "run": "Unity -batchmode -quit -projectPath . -executeMethod Harness.Release -logFile evidence/release.txt",
+      "writes": "evidence/release.json"
+    }
+  }
+}

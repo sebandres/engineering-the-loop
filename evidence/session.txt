@@ -1,0 +1,7 @@
+ok   Start: tapping Play begins a round
+ok   Play: a dropped block lands on the tower
+ok   Fail: the round ends
+ok   See score: the result shows the points
+ok   Restart: Try again begins a new round
+ok   Nothing went wrong in the background
+Session: 6 steps, 0 failed

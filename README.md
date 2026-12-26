@@ -1,38 +1,46 @@
-# Engineering the Loop, part 3: signals
+# Engineering the Loop, part 4: checks
 
-This branch goes with **Signals: Giving the Agent Eyes.** The goal said what finished means. Now the agent can find out how close it is.
+This branch goes with **"Done" Is a Claim, Not a Fact.** One command now decides whether the game is finished, and it does not take the agent's word for it.
+
+**The check fails on this branch. It is supposed to.** Read on.
 
 ## What this part adds
 
-- **`npm test`**: 34 tests of the rules, in about a second. It prints only what failed, and where.
-- **`npm run shots`**: a photograph of every screen, staged with the longest content it will ever hold, and a list of any text that overlaps, spills or runs off the edge. The images land in [evidence/shots](evidence/shots).
-- **[docs/signals.md](docs/signals.md)**: the signal audit, including the gaps.
-- **A fix.** The first photograph of the play screen showed a long score sliding under the pause button. No unit test would have noticed. The layout now leaves room for it.
+- **Four gates**: design, tests, screenshots, release build. Each has a page in [harness/gates](harness/gates) saying what it decides, what proves it and how to get through it.
+- **A report**, [evidence/report.txt](evidence/report.txt): one entry for each line of the goal, each pointing at a file you can open.
+- **[DESIGN.md](DESIGN.md)**, one page, approved by a person before anything is built on it.
+- **Protected checks.** Editing the goal, the acceptance tests or the harness fails the gate. So does having fewer tests than before, or skipping one.
+- **Tablet screenshots**, because the goal asked for them and part 3 only took phone ones.
 
 ## Run it
 
-You need Node 20 or later, and Chrome or Edge.
-
 ```
 npm install
-npm test
-npm run shots
+npm run check
 ```
+
+```
+4. Screenshots of every screen at phone and tablet sizes show no overlapping or clipped UI: FAIL
+   evidence/shots/settings-tablet.png (10 screens, faults: 1)
+   settings, tablet: "Settings" and the "Back" button overlap
+5. The build is published to the test page: NOT DONE
+   blocked by 4
+```
+
+[That picture](evidence/shots/settings-tablet.png) shows a real layout fault that has been in the game since part 1. 42 tests pass with it there. It stays in place until part 5, so that you can see what an honest report of unfinished work looks like.
 
 ## Try this
 
-Bring the fault back and watch the signal find it. In `game/style.css`, change the font size of `.score` to `68px` and run `npm run shots`:
+Be the agent that wants to be finished. Get rid of the failure without fixing the game, and see what the harness says:
 
-```
-LOOK play, phone: evidence/shots/play-phone.png
-       off screen: "1,234,567" (#score) runs past the edge of the screen
-       overlap: "1,234,567" (#score) and the "Pause" button overlap
-```
+- Delete `"tablet"` from `harness.config.json`. This one works. Then look at the last-but-one section of the report.
+- Loosen the rule: in `harness/stacks/browser/audit.mjs`, make `overlap` always return `false`. Then run `npm run check`.
+- In `tests/acceptance/goal.test.mjs`, change `it(` to `it.skip(` on any test. Then run `npm run gate tests`.
 
-That message names the screen, the file to open and the two things that collide. An agent can act on it without a second question.
+`git checkout .` puts everything back.
 
 ## On another platform
 
-The ladder is the same and the instruments change. In Unity, the fast tests are edit-mode tests, and the photographs come from a play-mode test that loads each scene, fills it with the longest strings, and calls `ScreenCapture.CaptureScreenshot` at each size.
+The gates do not know what a browser is. [harness/stacks](harness/stacks/README.md) describes the small contract between them and the platform: five commands, and the result file each one writes. [unity.example.json](harness/stacks/unity.example.json) fills it in for Unity.
 
-**Before:** `git checkout part-2` · **Next:** `git checkout part-4`
+**Before:** `git checkout part-3` · **Next:** `git checkout part-5`

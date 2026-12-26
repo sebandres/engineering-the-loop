@@ -11,7 +11,13 @@
   "scripts": {
     "start": "node tools/serve.mjs",
     "test": "node harness/stacks/browser/test.mjs",
-    "shots": "node harness/stacks/browser/shots.mjs"
+    "shots": "node harness/stacks/browser/shots.mjs",
+    "harness": "node harness/harness.mjs",
+    "check": "node harness/harness.mjs check",
+    "gate": "node harness/harness.mjs gate",
+    "approve": "node harness/harness.mjs approve",
+    "protect": "node harness/harness.mjs protect",
+    "test:harness": "node --test --test-reporter=dot harness/tests/*.test.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"

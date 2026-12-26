@@ -4,19 +4,20 @@ For each line of "Done when" in [GOAL.md](../GOAL.md): what can the agent use to
 
 | Done criterion | Signal | Fast | Specific | Truthful |
 |---|---|---|---|---|
-| Builds with zero errors | None yet | - | - | - |
+| Builds with zero errors | `npm run gate tests` | yes | yes | yes |
 | All tests pass | `npm test` | yes | yes | partly |
-| A full session works end to end | None yet | - | - | - |
-| No overlapping or clipped UI | `npm run shots` | yes | yes | partly |
+| A full session works end to end | `npm run gate tests` | yes | yes | partly |
+| No overlapping or clipped UI | `npm run shots` | yes | yes | yes |
 | Published to the test page | None yet | - | - | - |
 | *It is fun* (not a criterion) | None the agent can get | - | - | - |
 
-Two of the answers are "partly". The tests cover the rules and never open the game. The screenshots cover a phone, and the goal says phone **and tablet**. Those are the places to expect trouble.
+The session is "partly" truthful because it uses a shortcut to lose. Keep an eye on that one.
 
 ## When to run what
 
 - **After every change:** `npm test`. About a second.
 - **After any change to the screen:** `npm run shots`. A few seconds.
+- **Before claiming a step is finished:** `npm run check`. All four gates, and the report.
 
 ## Reading the output
 

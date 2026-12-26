@@ -1,0 +1,10 @@
+{
+  "name": "browser",
+  "steps": {
+    "build": { "run": "node harness/stacks/browser/build.mjs", "writes": "evidence/build.json" },
+    "test": { "run": "node harness/stacks/browser/test.mjs", "writes": "evidence/tests.json" },
+    "session": { "run": "node harness/stacks/browser/session.mjs", "writes": "evidence/session.json" },
+    "shots": { "run": "node harness/stacks/browser/shots.mjs", "writes": "evidence/shots.json" },
+    "release": { "run": "node harness/stacks/browser/release.mjs", "writes": "evidence/release.json" }
+  }
+}

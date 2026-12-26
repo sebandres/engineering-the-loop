@@ -1,0 +1,21 @@
+DONE CRITERIA
+1. The game builds with zero errors: PASS
+   evidence/build.txt
+2. All tests pass: PASS
+   evidence/tests.txt (42 run, 42 passed, 0 skipped)
+3. A full session works end to end: start, play, fail, see score, restart: PASS
+   evidence/session.txt
+4. Screenshots of every screen at phone and tablet sizes show no overlapping or clipped UI: FAIL
+   evidence/shots/settings-tablet.png (10 screens, faults: 1)
+   settings, tablet: "Settings" and the "Back" button overlap
+5. The build is published to the test page: NOT DONE
+   blocked by 4
+
+CHANGED OUTSIDE THE BRIEF, SINCE THE LAST COMMIT
+- None
+
+NOT VERIFIED
+- Real phones. The screenshots come from a desktop browser at phone and tablet sizes.
+- Safari and Firefox.
+- How it sounds. The harness checks that the clips load, not that they fit.
+- Whether it is fun. That is for the testers.

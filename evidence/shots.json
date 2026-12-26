@@ -29,6 +29,41 @@
       "size": "phone",
       "file": "evidence/shots/gameover-phone.png",
       "findings": []
+    },
+    {
+      "screen": "title",
+      "size": "tablet",
+      "file": "evidence/shots/title-tablet.png",
+      "findings": []
+    },
+    {
+      "screen": "play",
+      "size": "tablet",
+      "file": "evidence/shots/play-tablet.png",
+      "findings": []
+    },
+    {
+      "screen": "pause",
+      "size": "tablet",
+      "file": "evidence/shots/pause-tablet.png",
+      "findings": []
+    },
+    {
+      "screen": "settings",
+      "size": "tablet",
+      "file": "evidence/shots/settings-tablet.png",
+      "findings": [
+        {
+          "rule": "overlap",
+          "detail": "\"Settings\" and the \"Back\" button overlap"
+        }
+      ]
+    },
+    {
+      "screen": "gameover",
+      "size": "tablet",
+      "file": "evidence/shots/gameover-tablet.png",
+      "findings": []
     }
   ]
 }

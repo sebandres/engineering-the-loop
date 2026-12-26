@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "name": "Start: tapping Play begins a round",
+      "ok": true
+    },
+    {
+      "name": "Play: a dropped block lands on the tower",
+      "ok": true
+    },
+    {
+      "name": "Fail: the round ends",
+      "ok": true
+    },
+    {
+      "name": "See score: the result shows the points",
+      "ok": true
+    },
+    {
+      "name": "Restart: Try again begins a new round",
+      "ok": true
+    },
+    {
+      "name": "Nothing went wrong in the background",
+      "ok": true
+    }
+  ]
+}

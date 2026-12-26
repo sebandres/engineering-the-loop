@@ -1,7 +1,17 @@
 {
   "game": "Block Stacker",
+  "stack": "harness/stacks/browser.json",
   "source": "game",
+  "workArea": ["game/", "tests/unit/", "evidence/", "dist/"],
   "sizes": {
-    "phone": { "width": 390, "height": 844 }
-  }
+    "phone": { "width": 390, "height": 844 },
+    "tablet": { "width": 820, "height": 1180 }
+  },
+  "screens": ["title", "play", "pause", "settings", "gameover"],
+  "notVerified": [
+    "Real phones. The screenshots come from a desktop browser at phone and tablet sizes.",
+    "Safari and Firefox.",
+    "How it sounds. The harness checks that the clips load, not that they fit.",
+    "Whether it is fun. That is for the testers."
+  ]
 }
