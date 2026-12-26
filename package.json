@@ -19,6 +19,7 @@
     "gate": "node harness/harness.mjs gate",
     "approve": "node harness/harness.mjs approve",
     "protect": "node harness/harness.mjs protect",
+    "review": "node harness/harness.mjs review",
     "unstick": "node harness/harness.mjs unstick",
     "ship": "node harness/harness.mjs ship",
     "live": "node harness/harness.mjs live",

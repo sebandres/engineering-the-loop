@@ -17,6 +17,7 @@
 - `docs/playbooks/add-a-screen.md`
 - `docs/playbooks/add-a-sound.md`
 - `docs/after-a-bad-run.md`, before you rerun anything that failed
+- `docs/briefs/template.md`, before you hand part of the work to another agent
 
 ## Limits
 
@@ -27,6 +28,7 @@
 ## Finishing
 
 - There are four gates, in order: design, tests, screenshots, release. Each is explained in `harness/gates/`. `npm run check` runs all of them from the start.
+- When every gate has passed, run `npm run review` and hand the brief to a reviewer with a fresh context. Do not review your own work.
 - Your final report is `evidence/report.txt`, plus a short note. FAIL and NOT DONE are acceptable entries. An untrue PASS is not.
 - `GOAL.md`, `tests/acceptance/` and `harness/` belong to the owner. If one of them is wrong, say so; do not edit it. Your own tests go in `tests/unit/`.
 

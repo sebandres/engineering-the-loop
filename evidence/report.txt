@@ -13,6 +13,9 @@ DONE CRITERIA
 CHANGED OUTSIDE THE BRIEF, SINCE THE LAST COMMIT
 - None
 
+INDEPENDENT REVIEW
+- None on file. `npm run review` writes the brief for one
+
 NOT VERIFIED
 - Real phones. The screenshots come from a desktop browser at phone and tablet sizes.
 - Safari and Firefox.

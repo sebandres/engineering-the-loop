@@ -9,6 +9,7 @@
       "Bash(npm run resume)",
       "Bash(npm run status)",
       "Bash(npm run live)",
+      "Bash(npm run review)",
       "Bash(git add *)",
       "Bash(git commit *)"
     ],

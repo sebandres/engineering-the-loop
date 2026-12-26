@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { config, writeText } from './project.mjs';
+import { reviewLines } from './review.mjs';
 
 // Which check proves which done criterion, in the order the goal lists them.
 const PROVED_BY = ['build', 'tests', 'session', 'shots', 'publish'];
@@ -43,6 +44,7 @@ export function writeReport(checks) {
   }
   const outside = changedOutside();
   lines.push('', 'CHANGED OUTSIDE THE BRIEF, SINCE THE LAST COMMIT', ...(outside.length ? outside : ['None']).map((path) => `- ${path}`));
+  lines.push('', 'INDEPENDENT REVIEW', ...reviewLines());
   lines.push('', 'NOT VERIFIED', ...config.notVerified.map((item) => `- ${item}`));
   writeText('evidence/report.txt', `${lines.join('\n')}\n`);
   return lines.join('\n');

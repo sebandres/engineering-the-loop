@@ -83,7 +83,7 @@
         "tests/unit/core.test.mjs": "332fd4888342b05c",
         "tests/unit/storage.test.mjs": "3797a833249319b1",
         "GOAL.md": "eea9b441ce3b2fef",
-        "harness.config.json": "b9aaacee7b909579",
+        "harness.config.json": "b9e143e6cd209ae7",
         "harness/stacks/README.md": "c8d7215ad2e16f91",
         "harness/stacks/browser.json": "b3eaaf3c9e0c20f3",
         "harness/stacks/browser/audit.mjs": "ef390004211b5d71",
@@ -98,7 +98,7 @@
         "harness/stacks/browser/shots.mjs": "1c3ed0b34d21aeb3",
         "harness/stacks/browser/test.mjs": "41114e36d6b519e1",
         "harness/stacks/unity.example.json": "5ea5a4ffd6d7b736",
-        "harness/state/protected.json": "c796ab14102ffc84"
+        "harness/state/protected.json": "071405ba97e8bd00"
       }
     },
     "screenshots": {
@@ -154,7 +154,7 @@
         "game/js/storage.js": "80d10e2424741a9d",
         "game/js/view.js": "f95f2645d38938e5",
         "game/style.css": "df8b767f340b610d",
-        "harness.config.json": "b9aaacee7b909579",
+        "harness.config.json": "b9e143e6cd209ae7",
         "harness/stacks/README.md": "c8d7215ad2e16f91",
         "harness/stacks/browser.json": "b3eaaf3c9e0c20f3",
         "harness/stacks/browser/audit.mjs": "ef390004211b5d71",

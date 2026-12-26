@@ -4,3 +4,4 @@ dist/
 .DS_Store
 .claude/settings.local.json
 harness/state/runs.jsonl
+evidence/review-brief.md
