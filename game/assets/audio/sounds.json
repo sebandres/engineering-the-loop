@@ -1,0 +1,16 @@
+{
+  "land-wood":    { "file": "land-wood.ogg",    "for": "a wooden block lands",        "family": "impact", "source": "wood_hit_03",      "pack": "100 CC0 metal and wood SFX" },
+  "land-stone":   { "file": "land-stone.ogg",   "for": "the heavy stone lands",       "family": "impact", "source": "slam_02",          "pack": "100 CC0 SFX" },
+  "land-cushion": { "file": "land-cushion.ogg", "for": "the soft cushion lands",      "family": "impact", "source": "plop_02",          "pack": "100 CC0 SFX" },
+  "land-gift":    { "file": "land-gift.ogg",    "for": "the small gift lands",        "family": "impact", "source": "drop_004",         "pack": "Interface Sounds" },
+  "topple":       { "file": "topple.ogg",       "for": "the tower falls over",        "family": "impact", "source": "wood_falling_05",  "pack": "100 CC0 metal and wood SFX" },
+  "miss":         { "file": "miss.ogg",         "for": "a block misses the tower",    "family": "impact", "source": "wood_slam_03",     "pack": "100 CC0 metal and wood SFX" },
+  "perfect":      { "file": "perfect.ogg",      "for": "a perfectly centred drop",    "family": "reward", "source": "confirmation_002", "pack": "Interface Sounds" },
+  "game-over":    { "file": "game-over.ogg",    "for": "the round ends",              "family": "jingle", "source": "jingles_PIZZA07",  "pack": "85 Short music jingles" },
+  "new-best":     { "file": "new-best.ogg",     "for": "the round ends on a new best","family": "jingle", "source": "jingles_STEEL02",  "pack": "85 Short music jingles" },
+  "button":       { "file": "button.ogg",       "for": "a button is pressed",         "family": "ui",     "source": "click_001",        "pack": "Interface Sounds" },
+  "toggle":       { "file": "toggle.ogg",       "for": "a setting is switched",       "family": "ui",     "source": "toggle_001",       "pack": "Interface Sounds" },
+  "back":         { "file": "back.ogg",         "for": "going back a screen",         "family": "ui",     "source": "back_001",         "pack": "Interface Sounds" },
+  "music-menu":   { "file": "music-menu.ogg",   "for": "music on the menus",          "family": "music",  "source": "menumusicloop-tiggo",   "pack": "Two Simple Game Music Loops" },
+  "music-level":  { "file": "music-level.ogg",  "for": "music during a round",        "family": "music",  "source": "levelmusicloop-tigrun", "pack": "Two Simple Game Music Loops" }
+}

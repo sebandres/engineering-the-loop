@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#5EB8EC" />
+    <title>Block Stacker</title>
+    <link rel="icon" href="assets/art/app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/debug.js"></script>
+  </head>
+  <body data-screen="title">
+    <canvas id="field" aria-label="The tower. Tap, or press space, to drop the block."></canvas>
+
+    <header class="hud" data-for="play" hidden>
+      <p class="score" id="score">0</p>
+      <button class="round" data-do="pause" aria-label="Pause"><img src="assets/art/icon-pause.svg" alt="" /></button>
+      <p class="best" id="best">Best 0</p>
+      <div class="level" id="level" role="img" aria-label="How far the tower is leaning"><i id="bubble"></i></div>
+    </header>
+
+    <main class="screen" data-for="title">
+      <img class="logo" src="assets/art/app-icon.svg" alt="" />
+      <h1>Block Stacker</h1>
+      <p class="note" id="title-best"></p>
+      <button class="primary" data-do="play"><img src="assets/art/icon-play.svg" alt="" />Play</button>
+      <button data-do="settings"><img src="assets/art/icon-settings.svg" alt="" />Settings</button>
+    </main>
+
+    <section class="screen" data-for="pause" hidden>
+      <h2>Paused</h2>
+      <button class="primary" data-do="resume"><img src="assets/art/icon-play.svg" alt="" />Carry on</button>
+      <button data-do="settings"><img src="assets/art/icon-settings.svg" alt="" />Settings</button>
+      <button data-do="home"><img src="assets/art/icon-home.svg" alt="" />Home</button>
+    </section>
+
+    <section class="screen settings" data-for="settings" hidden>
+      <div class="heading">
+        <button class="round" data-do="back" aria-label="Back"><img src="assets/art/icon-back.svg" alt="" /></button>
+        <h2>Settings</h2>
+      </div>
+      <button class="row" role="switch" id="music" data-do="music"><img src="assets/art/icon-music.svg" alt="" /><span>Music</span><i></i></button>
+      <button class="row" role="switch" id="sound" data-do="sound"><img src="assets/art/icon-sound.svg" alt="" /><span>Sound effects</span><i></i></button>
+    </section>
+
+    <section class="screen" data-for="gameover" hidden>
+      <h2 id="verdict">It fell over</h2>
+      <p class="final" id="final-score">0</p>
+      <p class="note" id="final-best"></p>
+      <button class="primary" data-do="retry"><img src="assets/art/icon-retry.svg" alt="" />Try again</button>
+      <button data-do="home"><img src="assets/art/icon-home.svg" alt="" />Home</button>
+    </section>
+  </body>
+</html>
