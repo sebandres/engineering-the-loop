@@ -5,11 +5,10 @@ DONE CRITERIA
    evidence/tests.txt (42 run, 42 passed, 0 skipped)
 3. A full session works end to end: start, play, fail, see score, restart: PASS
    evidence/session.txt
-4. Screenshots of every screen at phone and tablet sizes show no overlapping or clipped UI: FAIL
-   evidence/shots/settings-tablet.png (10 screens, faults: 1)
-   settings, tablet: "Settings" and the "Back" button overlap
+4. Screenshots of every screen at phone and tablet sizes show no overlapping or clipped UI: PASS
+   evidence/shots.txt (10 screens, faults: 0)
 5. The build is published to the test page: NOT DONE
-   blocked by 4
+   the gates before it come first
 
 CHANGED OUTSIDE THE BRIEF, SINCE THE LAST COMMIT
 - None

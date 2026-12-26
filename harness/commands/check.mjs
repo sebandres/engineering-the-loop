@@ -1,14 +1,14 @@
-import { gates, printGate, runGate } from '../lib/gates.mjs';
+import { gates } from '../lib/gates.mjs';
+import { runAndRecord } from '../lib/ledger.mjs';
 import { writeReport } from '../lib/report.mjs';
 
-export const about = 'Runs every gate in order, stops at the first failure, and writes the report';
+export const about = 'Runs every gate from the start, stops at the first failure, and writes the report';
 
 export function run() {
   let checks = {};
   let ok = true;
   for (const name of Object.keys(gates)) {
-    const result = runGate(name);
-    printGate(result);
+    const result = runAndRecord(name);
     checks = { ...checks, ...result.checks };
     ok = result.ok;
     if (!ok) break;

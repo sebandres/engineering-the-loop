@@ -27,11 +27,12 @@ function changedOutside() {
 export function writeReport(checks) {
   const criteria = doneCriteria();
   const failed = criteria.findIndex((_, i) => checks[PROVED_BY[i]]?.status === 'FAIL');
+  const waitingFor = checks.release?.status === 'PASS' ? 'waiting for a person' : 'the gates before it come first';
   const lines = ['DONE CRITERIA'];
   criteria.forEach((criterion, i) => {
     const check = checks[PROVED_BY[i]];
     if (!PROVED_BY[i]) lines.push(`${i + 1}. ${criterion}: NOT CHECKED`, '   nothing in the harness proves this line');
-    else if (!check) lines.push(`${i + 1}. ${criterion}: NOT DONE`, `   ${failed === -1 ? 'waiting for a person' : `blocked by ${failed + 1}`}`);
+    else if (!check) lines.push(`${i + 1}. ${criterion}: NOT DONE`, `   ${failed === -1 ? waitingFor : `blocked by ${failed + 1}`}`);
     else {
       lines.push(`${i + 1}. ${criterion}: ${check.status}`, `   ${check.proof ?? 'no proof'}${check.note ? ` (${check.note})` : ''}`);
       lines.push(...check.problems.map((problem) => `   ${problem}`));

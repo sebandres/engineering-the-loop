@@ -2,7 +2,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { readNunit } from '../adapters/nunit.mjs';
-import { GOOD, sandbox } from './sandbox.mjs';
+import { GOOD, sandbox as fresh } from './sandbox.mjs';
+
+// The design gate comes first, so most of these start with it passed.
+function sandbox(t) {
+  const project = fresh(t);
+  project.harness('gate', 'design');
+  return project;
+}
 
 describe('the gates', { concurrency: true }, () => {
   it('pass when every step does', (t) => {
@@ -14,7 +21,7 @@ describe('the gates', { concurrency: true }, () => {
 
   it('fail when a step writes nothing, even with an old result lying there', (t) => {
     const project = sandbox(t);
-    assert.ok(project.harness('gate', 'tests').ok);
+    assert.ok(project.harness('check').ok);
     project.remove('answers/test.json');
     const { ok, text } = project.harness('gate', 'tests');
     assert.ok(!ok);
@@ -65,6 +72,7 @@ describe('the gates', { concurrency: true }, () => {
   it('fail when a screen was not photographed', (t) => {
     const { write, harness } = sandbox(t);
     write('answers/shots.json', { shots: [] });
+    harness('gate', 'tests');
     assert.match(harness('gate', 'screenshots').text, /no picture of play at phone size/);
   });
 

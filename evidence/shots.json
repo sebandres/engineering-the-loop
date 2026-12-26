@@ -52,12 +52,7 @@
       "screen": "settings",
       "size": "tablet",
       "file": "evidence/shots/settings-tablet.png",
-      "findings": [
-        {
-          "rule": "overlap",
-          "detail": "\"Settings\" and the \"Back\" button overlap"
-        }
-      ]
+      "findings": []
     },
     {
       "screen": "gameover",

@@ -218,6 +218,8 @@ h2 {
 }
 
 .heading h2 {
+  /* Keeps the title clear of the back button at every size. */
+  padding: 0 64px;
   line-height: 56px;
 }
 
@@ -268,7 +270,6 @@ h2 {
 
   h2 {
     font-size: 56px;
-    text-align: left;
   }
 }
 

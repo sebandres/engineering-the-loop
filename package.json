@@ -13,6 +13,8 @@
     "test": "node harness/stacks/browser/test.mjs",
     "shots": "node harness/stacks/browser/shots.mjs",
     "harness": "node harness/harness.mjs",
+    "status": "node harness/harness.mjs status",
+    "resume": "node harness/harness.mjs resume",
     "check": "node harness/harness.mjs check",
     "gate": "node harness/harness.mjs gate",
     "approve": "node harness/harness.mjs approve",

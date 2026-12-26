@@ -6,8 +6,6 @@ ok   gameover, phone: evidence/shots/gameover-phone.png
 ok   title, tablet: evidence/shots/title-tablet.png
 ok   play, tablet: evidence/shots/play-tablet.png
 ok   pause, tablet: evidence/shots/pause-tablet.png
-LOOK settings, tablet: evidence/shots/settings-tablet.png
-       overlap: "Settings" and the "Back" button overlap
+ok   settings, tablet: evidence/shots/settings-tablet.png
 ok   gameover, tablet: evidence/shots/gameover-tablet.png
-Screens: 10 captured, 1 fault found
-Open the images marked LOOK, fix the layout in game/style.css, and run `npm run shots` again.
+Screens: 10 captured, 0 faults found

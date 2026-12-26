@@ -2,7 +2,7 @@
   "game": "Block Stacker",
   "stack": "harness/stacks/browser.json",
   "source": "game",
-  "workArea": ["game/", "tests/unit/", "evidence/", "dist/"],
+  "workArea": ["game/", "tests/unit/", "evidence/", "dist/", "PROGRESS.md", "harness/state/ledger.json"],
   "sizes": {
     "phone": { "width": 390, "height": 844 },
     "tablet": { "width": 820, "height": 1180 }

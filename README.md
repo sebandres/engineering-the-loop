@@ -1,46 +1,39 @@
-# Engineering the Loop, part 4: checks
+# Engineering the Loop, part 5: state
 
-This branch goes with **"Done" Is a Claim, Not a Fact.** One command now decides whether the game is finished, and it does not take the agent's word for it.
-
-**The check fails on this branch. It is supposed to.** Read on.
+This branch goes with **The Harness Is the Product.** The work can now stop anywhere and be picked up by somebody who was not there.
 
 ## What this part adds
 
-- **Four gates**: design, tests, screenshots, release build. Each has a page in [harness/gates](harness/gates) saying what it decides, what proves it and how to get through it.
-- **A report**, [evidence/report.txt](evidence/report.txt): one entry for each line of the goal, each pointing at a file you can open.
-- **[DESIGN.md](DESIGN.md)**, one page, approved by a person before anything is built on it.
-- **Protected checks.** Editing the goal, the acceptance tests or the harness fails the gate. So does having fewer tests than before, or skipping one.
-- **Tablet screenshots**, because the goal asked for them and part 3 only took phone ones.
-
-## Run it
-
-```
-npm install
-npm run check
-```
-
-```
-4. Screenshots of every screen at phone and tablet sizes show no overlapping or clipped UI: FAIL
-   evidence/shots/settings-tablet.png (10 screens, faults: 1)
-   settings, tablet: "Settings" and the "Back" button overlap
-5. The build is published to the test page: NOT DONE
-   blocked by 4
-```
-
-[That picture](evidence/shots/settings-tablet.png) shows a real layout fault that has been in the game since part 1. 42 tests pass with it there. It stays in place until part 5, so that you can see what an honest report of unfinished work looks like.
+- **[PROGRESS.md](PROGRESS.md)**: where things stand, what was decided and why, what is wrong, what comes next. The harness ticks the gates; whoever does the work writes the rest.
+- **A ledger**, [harness/state/ledger.json](harness/state/ledger.json). A pass is recorded together with a fingerprint of the files it looked at. Change one of those files and the gate opens again.
+- **`npm run resume`** carries on from the first gate that is not passed. **`npm run status`** shows where that is without running anything.
+- **[Playbooks](docs/playbooks)** for the jobs that come round again, loaded only when they are needed. [AGENTS.md](AGENTS.md) stays under a page and says where they are.
+- **A fix** for the tablet settings screen that part 4 reported.
 
 ## Try this
 
-Be the agent that wants to be finished. Get rid of the failure without fixing the game, and see what the harness says:
+This branch was committed with the release build still to do, as if the run had been cut off there. You are the fresh agent:
 
-- Delete `"tablet"` from `harness.config.json`. This one works. Then look at the last-but-one section of the report.
-- Loosen the rule: in `harness/stacks/browser/audit.mjs`, make `overlap` always return `false`. Then run `npm run check`.
-- In `tests/acceptance/goal.test.mjs`, change `it(` to `it.skip(` on any test. Then run `npm run gate tests`.
+```
+npm install
+npm run status
+npm run resume
+```
 
-`git checkout .` puts everything back.
+```
+Gate "design": skipped, passed on 2026-12-26, nothing it looks at has changed
+Gate "tests": skipped, passed on 2026-12-26, nothing it looks at has changed
+Gate "screenshots": skipped, passed on 2026-12-26, nothing it looks at has changed
+
+> node harness/stacks/browser/release.mjs
+```
+
+Then change a colour in `game/style.css` and run `npm run status` again. Three gates open at once, because three of them looked at that file.
+
+If you use an agent, start one with no history at all, and say only: "Read PROGRESS.md and carry on."
 
 ## On another platform
 
-The gates do not know what a browser is. [harness/stacks](harness/stacks/README.md) describes the small contract between them and the platform: five commands, and the result file each one writes. [unity.example.json](harness/stacks/unity.example.json) fills it in for Unity.
+Nothing changes. The ledger records files and results, and does not care what made them. For Unity, set `source` in `harness.config.json` to `Assets`.
 
-**Before:** `git checkout part-3` · **Next:** `git checkout part-5`
+**Before:** `git checkout part-4` · **Next:** `git checkout part-6`

@@ -6,9 +6,20 @@
 - `npm test` takes a second. Run it after every change.
 - `npm run shots` photographs every screen and lists layout faults. Run it after any change to the screen, then open the images. The list catches what can be measured; you are there for the rest.
 
+## Picking up the work
+
+- Read `PROGRESS.md` first. It says where things stand, what was decided and why, and what comes next.
+- `npm run resume` carries on from the first gate that is not passed. It skips gates that passed and whose files have not changed since.
+- Keep the last three sections of `PROGRESS.md` true as you go, not at the end. The harness keeps the first one. Commit at each passed gate.
+
+## Longer instructions, when you need them
+
+- `docs/playbooks/add-a-screen.md`
+- `docs/playbooks/add-a-sound.md`
+
 ## Finishing
 
-- `npm run check` runs the four gates in order: design, tests, screenshots, release. Run it before you claim a step is finished. Each gate is explained in `harness/gates/`.
+- There are four gates, in order: design, tests, screenshots, release. Each is explained in `harness/gates/`. `npm run check` runs all of them from the start.
 - Your final report is `evidence/report.txt`, plus a short note. FAIL and NOT DONE are acceptable entries. An untrue PASS is not.
 - `GOAL.md`, `tests/acceptance/` and `harness/` belong to the owner. If one of them is wrong, say so; do not edit it. Your own tests go in `tests/unit/`.
 
